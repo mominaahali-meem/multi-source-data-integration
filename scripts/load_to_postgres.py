@@ -8,11 +8,13 @@ load_dotenv()
 user = os.getenv("POSTGRES_USER")
 password = os.getenv("POSTGRES_PASSWORD")
 db = os.getenv("POSTGRES_DB")
+host = os.getenv("POSTGRES_HOST", "localhost")
+port = os.getenv("POSTGRES_PORT", "5433")
 
 # URL-encode the password in case it has special characters like @
 from urllib.parse import quote_plus
 engine = create_engine(
-    f"postgresql+psycopg2://{user}:{quote_plus(password)}@localhost:5433/{db}"
+    f"postgresql+psycopg2://{user}:{quote_plus(password)}@{host}:{port}/{db}"
 )
 
 tables = {
